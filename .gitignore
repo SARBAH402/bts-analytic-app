@@ -1,0 +1,9 @@
+.env
+.streamlit/secrets.toml
+__pycache__/
+*.py[cod]
+*.parquet
+*.joblib
+*.joblib.gz
+.venv/
+.DS_Store

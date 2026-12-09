@@ -1,0 +1,11 @@
+.git/
+.gitignore
+.env
+.streamlit/secrets.toml
+.venv/
+__pycache__/
+*.py[cod]
+*.parquet
+*.joblib
+*.joblib.gz
+README.md
