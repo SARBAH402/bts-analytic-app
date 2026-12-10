@@ -36,7 +36,8 @@ FEATURE_LABELS = {
 CLUSTER_NAMES = {
     0: "Cluster 0 · Carrier & Weather",
     1: "Cluster 1 · Airspace Hubs",
-    2: "Cluster 2 · Cascading Routes",
+    2: "Cluster 2 · Security Outliers",
+    3: "Cluster 3 · Cascading Routes",
 }
 
 

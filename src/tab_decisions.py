@@ -6,36 +6,34 @@ import streamlit as st
 
 from src.data_loader import CLUST_RESULTS_FILE, get_artifact_parquet_path, query_parquet
 
-PLAYBOOKS: dict[int, dict[str, str]] = {
+PLAYBOOKS = {
     0: {
         "name": "Carrier & Weather Corridors",
         "short_tag": "Cluster 0 · Deep Disruption",
         "color": "#EA580C",
-        "driver": "Carrier (53.7%) & Weather (10.8%)",
-        "action": (
-            "Pre-stage maintenance spares at spoke stations, tighten ground-handling SLAs, "
-            "and build weather recovery slack into long-turn schedules."
-        ),
+        "driver": "Carrier (54%) & Weather (11%)",
+        "action": "Pre-stage maintenance spares, crew reserves, and severe-weather contingency blocks on high-severity corridors.",
     },
     1: {
         "name": "Airspace-Congested Hubs",
         "short_tag": "Cluster 1 · NAS & Cancel Risk",
         "color": "#2563EB",
-        "driver": "NAS Congestion (38.3%) & Cancellations (2.9%)",
-        "action": (
-            "De-peak hub arrival banks, run proactive FAA Ground Delay Program (GDP) slot swaps, "
-            "and protect high-yield trunks during ATC flow control."
-        ),
+        "driver": "NAS Congestion (38%) & Cancellations (3%)",
+        "action": "De-peak hub arrival banks, coordinate ATC ground-delay slots, and buffer tight hub connections.",
     },
     2: {
+        "name": "Security-Outlier Routes",
+        "short_tag": "Cluster 2 · Security Anomaly",
+        "color": "#64748B",
+        "driver": "Security (30%) & Late Aircraft (38%)",
+        "action": "Audit terminal screening bottlenecks, coordinate peak-hour TSA staffing, and isolate rare security-driven disruptions.",
+    },
+    3: {
         "name": "Cascading High-Frequency Routes",
-        "short_tag": "Cluster 2 · Late-Aircraft Ripple",
+        "short_tag": "Cluster 3 · Late-Aircraft Ripple",
         "color": "#B91C1C",
-        "driver": "Late Aircraft Knock-On (48.2%)",
-        "action": (
-            "Pad afternoon turnaround buffers by 10–15 mins, insert mid-day tail-swap breaks, "
-            "and isolate shuttle rotations from long-haul aircraft."
-        ),
+        "driver": "Late Aircraft Knock-On (48%) & Carrier (31%)",
+        "action": "Pad afternoon turnaround buffers, deploy tail-swap recovery plans, and protect morning origin departures.",
     },
 }
 
@@ -202,8 +200,8 @@ def render_decisions() -> None:
 
     summary_map = {int(r["cluster"]): r for _, r in summary_df.iterrows()}
 
-    # 3 Prescriptive Playbook Cards
-    c_cols = st.columns(3, gap="medium")
+    # 4 Prescriptive Playbook Cards
+    c_cols = st.columns(4, gap="medium")
     for idx, col in enumerate(c_cols):
         meta = PLAYBOOKS[idx]
         stats = summary_map.get(idx)
