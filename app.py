@@ -125,13 +125,28 @@ st.markdown(
             line-height: 1.25;
         }
         .playbook-card {
-            background-color: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-radius: 10px;
-            padding: 0.95rem 1.05rem;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
-            height: 100%;
-        }
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 0.95rem 1.05rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    min-height: 260px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+div[data-testid="stHorizontalBlock"]:has(.playbook-card) {
+    align-items: stretch;
+}
+
+div[data-testid="stColumn"]:has(.playbook-card) > div,
+div[data-testid="stColumn"]:has(.playbook-card) [data-testid="stVerticalBlock"],
+div[data-testid="stColumn"]:has(.playbook-card) [data-testid="stElementContainer"],
+div[data-testid="stColumn"]:has(.playbook-card) [data-testid="stMarkdown"],
+div[data-testid="stColumn"]:has(.playbook-card) [data-testid="stMarkdownContainer"] {
+    height: 100%;
+}
         .playbook-tag {
             font-size: 0.74rem;
             font-weight: 700;
