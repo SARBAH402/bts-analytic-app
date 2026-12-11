@@ -64,7 +64,29 @@ CLUSTER_META = {
             "primarily by inbound Late Aircraft knock-on delays (48.2% share)."
         ),
     },
+    3: {
+        "name": "Extreme Cancellation & Volatile Corridors",
+        "tag": "Severe Cancellation Outlier",
+        "color": "#7C3AED",
+        "summary": (
+            "Outlier operational corridors exhibiting elevated cancellation rates "
+            "and acute schedule disruption requiring targeted contingency buffers."
+        ),
+    },
 }
+
+
+def _get_cluster_meta(cluster_id: int) -> dict[str, str]:
+    """Return metadata for any predicted cluster ID without raising KeyError."""
+    return CLUSTER_META.get(
+        int(cluster_id),
+        {
+            "name": f"Cluster {cluster_id} Corridors",
+            "tag": f"Segment {cluster_id}",
+            "color": "#64748B",
+            "summary": "Operational segment profile derived from K-Means route clustering.",
+        },
+    )
 
 # Exact right-column vertical budget: 116px KPI row + 28px gap = 144px
 RIGHT_OFFSET = 144
@@ -876,7 +898,7 @@ def _render_clustering_simulator() -> None:
     X = pd.DataFrame([row])[bundle["feature_cols"]]
     pred_cluster = int(bundle["model"].predict(X)[0])
     distances = bundle["model"].transform(X)[0]
-    meta = CLUSTER_META[pred_cluster]
+    meta = _get_cluster_meta(pred_cluster)
 
     historical_cluster = int(preset["cluster"])
     status = (
@@ -898,10 +920,10 @@ def _render_clustering_simulator() -> None:
             prox_pct = 100.0 * inv_d / inv_d.sum()
 
             c_labels = [
-                f"Cluster {i}: {CLUSTER_META[i]['tag']}" for i in range(len(distances))
+                f"Cluster {i}: {_get_cluster_meta(i)['tag']}" for i in range(len(distances))
             ]
             c_colors = [
-                CLUSTER_META[i]["color"] if i == pred_cluster else "#CBD5E1"
+                _get_cluster_meta(i)["color"] if i == pred_cluster else "#CBD5E1"
                 for i in range(len(distances))
             ]
 
@@ -934,7 +956,6 @@ def _render_clustering_simulator() -> None:
                 showlegend=False,
             )
             st.plotly_chart(fig, width="stretch")
-
 
 # ---------------------------------------------------------------------------
 # Tab Entry Point
